@@ -1,0 +1,107 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using BlogManagementSystem.Models
+@model IEnumerable<IdentityUser>
+
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    var bannedUsers = (List<BannedUser>)ViewBag.BannedUsers ?? new List<BannedUser>();
+}
+
+<div class="container-fluid mt-5">
+    <h1 class="mb-4">👥 Kullanıcı Yönetimi</h1>
+
+    @if (!string.IsNullOrEmpty(TempData["Success"] as string))
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(TempData["Error"] as string))
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Kullanıcı Adı</th>
+                        <th>Email</th>
+                        <th>Telefon</th>
+                        <th>Durum</th>
+                        <th>Ban Süresi</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        var ban = bannedUsers.FirstOrDefault(b => b.UserId == user.Id);
+                        var isBanned = ban != null && ban.BannedUntil > DateTime.Now;
+
+                        <tr>
+                            <td>@user.UserName</td>
+                            <td>@user.Email</td>
+                            <td>@user.PhoneNumber</td>
+                            <td>
+                                @if (isBanned)
+                                {
+                                    <span class="badge bg-danger">🚫 Banlı</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">✓ Aktif</span>
+                                }
+                            </td>
+                            <td>
+                                @if (isBanned && ban.BannedUntil.HasValue)
+                                {
+                                    <span class="text-muted">@ban.BannedUntil.Value.ToString("dd/MM/yyyy")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                @if (isBanned)
+                                {
+                                    <form asp-area="Admin" asp-controller="Users" asp-action="Unban" asp-route-id="@user.Id" method="post" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-warning">🔓 Ban Kaldır</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-area="Admin" asp-controller="Users" asp-action="Ban" asp-route-id="@user.Id" method="post" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="days" value="7">
+                                        <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('7 gün banlamak istediğinizden emin misiniz?')">🚫 7 Gün Ban</button>
+                                    </form>
+                                }
+
+                                <form asp-area="Admin" asp-controller="Users" asp-action="Delete" asp-route-id="@user.Id" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Kullanıcıyı silmek istediğinizden emin misiniz?')">🗑️ Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Kullanıcı bulunmamaktadır.
+        </div>
+    }
+</div>

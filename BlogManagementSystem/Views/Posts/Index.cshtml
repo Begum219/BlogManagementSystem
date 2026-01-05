@@ -1,0 +1,548 @@
+﻿@using BlogManagementSystem.Models.Domain
+@model IEnumerable<Post>
+
+@{
+    ViewData["Title"] = "Blog Yazıları";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 60px 20px;
+        margin: -12px -12px 40px -12px;
+        text-align: center;
+    }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+    .header-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+        .header-controls h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: #2d3748;
+        }
+
+    .btn-add {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+    .filters-container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 40px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .filters-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: #2d3748;
+        }
+
+            .filter-group input::placeholder {
+                color: #a0aec0;
+            }
+
+            .filter-group input:focus,
+            .filter-group select:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                background: #f8f9ff;
+            }
+
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .post-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            border-color: #667eea;
+        }
+
+    .post-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .post-body {
+        padding: 25px;
+    }
+
+    .post-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #2d3748;
+        letter-spacing: -0.3px;
+        line-height: 1.4;
+    }
+
+    .post-meta {
+        font-size: 0.85rem;
+        color: #718096;
+        margin-bottom: 15px;
+        line-height: 1.8;
+    }
+
+        .post-meta strong {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+    .post-excerpt {
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+
+    .post-tags {
+        margin-bottom: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .post-tags .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+    .post-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .btn-read {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex: 1;
+        text-align: center;
+    }
+
+        .btn-read:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-edit {
+        background: #f59e0b;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-edit:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-delete {
+        background: #dc2626;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-delete:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 40px 0;
+        flex-wrap: wrap;
+    }
+
+        .pagination a, .pagination span {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .pagination a:hover {
+                background: #667eea;
+                color: white;
+                border-color: #667eea;
+            }
+
+        .pagination .active span {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .pagination .disabled {
+            color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+    .pagination-info {
+        text-align: center;
+        color: #718096;
+        font-size: 0.9rem;
+        margin-top: 20px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .empty-state-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .empty-state p {
+        color: #718096;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="page-header">
+    <h1> MindSpace Blog Yazıları</h1>
+</div>
+
+<div class="container mt-5">
+    <div class="header-controls">
+        <h2>Son Yazılar</h2>
+        @if (User.IsInRole("Writer") || User.IsInRole("Admin"))
+        {
+            <a href="/Posts/Create" class="btn-add">✍ Yeni Yazı Ekle</a>
+        }
+    </div>
+
+    <!-- FİLTRELEME -->
+    <div class="filters-container">
+        <div class="filters-title"> Yazıları Filtrele</div>
+        <div class="filters">
+            <div class="filter-group">
+                <label> Başlıkta Ara</label>
+                <input type="text" id="searchInput" placeholder="Yazı başlığında ara...">
+            </div>
+
+            <div class="filter-group">
+                <label> Kategori</label>
+                <select id="categoryFilter">
+                    <option value="">Tüm Kategoriler</option>
+                    @foreach (var category in Model.Select(p => p.Category).Distinct())
+                    {
+                        @if (category != null)
+                        {
+                            <option value="@category.Name?.ToLower()">@category.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label> Yazar</label>
+                <select id="writerFilter">
+                    <option value="">Tüm Yazarlar</option>
+                    @foreach (var writer in Model.Select(p => p.Writer).Distinct())
+                    {
+                        @if (writer != null)
+                        {
+                            <option value="@writer.UserName?.ToLower()">@writer.UserName</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label> Etiket</label>
+                <select id="tagFilter">
+                    <option value="">Tüm Etiketler</option>
+                    @foreach (var tag in Model.SelectMany(p => p.PostTags).Select(pt => pt.Tag).Distinct())
+                    {
+                        @if (tag != null)
+                        {
+                            <option value="@tag.Name?.ToLower()">@tag.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="posts-grid" id="postsContainer">
+            @foreach (var post in Model)
+            {
+                <div class="post-card"
+                     data-title="@post.Title?.ToLower()"
+                     data-category="@post.Category?.Name?.ToLower()"
+                     data-writer="@post.Writer?.UserName?.ToLower()"
+                     data-tags="@string.Join(",", post.PostTags.Select(pt => pt.Tag?.Name?.ToLower()))">
+
+                    @if (!string.IsNullOrEmpty(post.FeaturedImage))
+                    {
+                        <img src="@post.FeaturedImage" class="post-image" alt="@post.Title">
+                    }
+                    <div class="post-body">
+                        <h3 class="post-title">@post.Title</h3>
+
+                        <div class="post-meta">
+                            <strong> Yazar:</strong> @post.Writer?.UserName <br>
+                            <strong> Kategori:</strong> @Html.CategoryBadge(post.Category?.Name) <br>
+                            <strong> Tarih:</strong> @post.CreatedDate.ToString("dd/MM/yyyy") <br>
+                            <strong> Görüntülemeler:</strong> @post.ViewCount
+                        </div>
+
+                        <p class="post-excerpt">@Html.TruncateText(post.Summary, 80)</p>
+
+                        @if (post.PostTags.Any())
+                        {
+                            <div class="post-tags">
+                                @foreach (var tag in post.PostTags)
+                                {
+                                    <span class="badge">@tag.Tag?.Name</span>
+                                }
+                            </div>
+                        }
+
+                        <div class="post-actions">
+                            <a href="/Posts/Details/@post.Id" class="btn-read">Oku →</a>
+                            @if (User.IsInRole("Admin") || (User.Identity?.Name == post.Writer?.UserName))
+                            {
+                                <a href="/Posts/Edit/@post.Id" class="btn-edit">Düzenle</a>
+                                <a href="/Posts/Delete/@post.Id" class="btn-delete">Sil</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <a href="?pageNumber=@(ViewBag.CurrentPage - 1)">← Önceki</a>
+            }
+            else
+            {
+                <span class="disabled">← Önceki</span>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                @if (i == ViewBag.CurrentPage)
+                {
+                    <span class="active"><span>@i</span></span>
+                }
+                else
+                {
+                    <a href="?pageNumber=@i">@i</a>
+                }
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <a href="?pageNumber=@(ViewBag.CurrentPage + 1)">Sonraki →</a>
+            }
+            else
+            {
+                <span class="disabled">Sonraki →</span>
+            }
+        </div>
+
+        <div class="pagination-info">
+            <p>Sayfa <strong>@ViewBag.CurrentPage</strong> / <strong>@ViewBag.TotalPages</strong> | Toplam: <strong>@ViewBag.TotalPosts</strong> yazı</p>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <p>Henüz blog yazısı eklenmemiş.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            function filterPosts() {
+                var searchValue = $('#searchInput').val().toLowerCase();
+                var categoryValue = $('#categoryFilter').val().toLowerCase();
+                var writerValue = $('#writerFilter').val().toLowerCase();
+                var tagValue = $('#tagFilter').val().toLowerCase();
+
+                $('.post-card').each(function() {
+                    var title = $(this).data('title');
+                    var category = $(this).data('category');
+                    var writer = $(this).data('writer');
+                    var tagsString = $(this).data('tags') || '';
+
+                    // Etiketleri array'e çevir ve boşlukları temizle
+                    var tagsArray = tagsString.split(',').map(function(tag) {
+                        return tag.trim();
+                    }).filter(function(tag) {
+                        return tag.length > 0;
+                    });
+
+                    var matchSearch = !searchValue || title.includes(searchValue);
+                    var matchCategory = !categoryValue || category === categoryValue;
+                    var matchWriter = !writerValue || writer === writerValue;
+                    var matchTag = !tagValue || tagsArray.includes(tagValue);
+
+                    if (matchSearch && matchCategory && matchWriter && matchTag) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            }
+
+            $('#searchInput').on('keyup', filterPosts);
+            $('#categoryFilter').on('change', filterPosts);
+            $('#writerFilter').on('change', filterPosts);
+            $('#tagFilter').on('change', filterPosts);
+        });
+    </script>
+}

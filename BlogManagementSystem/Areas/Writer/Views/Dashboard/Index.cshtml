@@ -1,0 +1,173 @@
+﻿@using BlogManagementSystem.Models.Domain
+@{
+    ViewData["Title"] = "Writer Dashboard";
+}
+
+@model dynamic
+
+<div class="container-fluid mt-5">
+    <h1 class="mb-4">Yazar Dashboard</h1>
+
+    <div class="row">
+        <!-- Toplam Yazılar -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yazılar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalPosts
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yayınlanan Yazılar -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Yayınlanan</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.PublishedPosts
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taslak Yazılar -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Taslaklar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.DraftPosts
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toplam Görüntülemeler -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Görüntülemeler</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalViews
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Yorum Durumu -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Yorum Durumu</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Toplam Yorumlar:</strong> <span class="badge bg-primary">@Model.TotalComments</span></p>
+                    <p><strong>Onaylanan:</strong> <span class="badge bg-success">@Model.ApprovedComments</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hızlı İstatistikler -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">İstatistikler</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Ortalama Görüntüleme/Yazı:</strong>
+                        <span class="badge bg-primary">
+                            @(Model.TotalPosts > 0 ? Math.Round((double)Model.TotalViews / Model.TotalPosts, 2) : 0)
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Yazılar -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Son 5 Yazı</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentPosts.Count > 0)
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Başlık</th>
+                                    <th>Kategori</th>
+                                    <th>Durum</th>
+                                    <th>Görüntüleme</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var post in Model.RecentPosts)
+                                {
+                                    <tr>
+                                        <td>@post.Title</td>
+                                        <td>@post.Category?.Name</td>
+                                        <td>
+                                            @if (post.IsPublished)
+                                            {
+                                                <span class="badge bg-success">Yayınlandı</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">Taslak</span>
+                                            }
+                                        </td>
+                                        <td>@post.ViewCount</td>
+                                        <td>@post.CreatedDate.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <a href="/Posts/Edit/@post.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            Henüz yazı eklenmemiş.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hızlı Erişim -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Hızlı Erişim</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/Posts/Create" class="btn btn-primary me-2">Yeni Yazı Ekle</a>
+                    <a href="/Posts" class="btn btn-outline-primary me-2">Tüm Yazılarım</a>
+                    <a href="/Categories" class="btn btn-outline-success me-2">Kategoriler</a>
+                    <a href="/Writer/Comments" class="btn btn-outline-info">📝 Yazılarıma Gelen Yorumlar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,260 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .privacy-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        margin: -12px -12px 40px -12px;
+    }
+
+        .privacy-header h1 {
+            font-size: 3rem;
+            margin: 0 0 15px 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .privacy-header p {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .privacy-content {
+        background: white;
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+    }
+
+    .privacy-section {
+        margin-bottom: 45px;
+    }
+
+        .privacy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .privacy-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            letter-spacing: -0.3px;
+        }
+
+        .privacy-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            letter-spacing: -0.2px;
+        }
+
+        .privacy-section p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .privacy-section ul {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-left: 20px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .privacy-section li {
+            margin-bottom: 12px;
+        }
+
+    .privacy-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .updated-date {
+        color: #718096;
+        font-size: 0.9rem;
+        font-style: italic;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .contact-box {
+        background: linear-gradient(135deg, #f0f4ff 0%, #fef3c7 100%);
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 4px solid #667eea;
+        margin-top: 30px;
+    }
+
+        .contact-box p {
+            margin: 8px 0;
+            color: #2d3748;
+        }
+
+        .contact-box strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+    .acceptance-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 25px;
+        border-radius: 10px;
+        color: white;
+        margin-top: 40px;
+        text-align: center;
+        font-weight: 600;
+    }
+</style>
+
+<div class="privacy-header">
+    <h1> Privacy Policy</h1>
+    <p>Gizliliğiniz Bizim İçin Önemlidir</p>
+</div>
+
+<div class="container">
+    <div class="privacy-content">
+        <div class="updated-date">
+             Son Güncelleme: 26 Aralık 2025
+        </div>
+
+        <!-- Giriş -->
+        <div class="privacy-section">
+            <h2> Giriş</h2>
+            <p>
+                MindSpace blog platformuna hoş geldiniz. Bu Gizlilik Politikası, kullanıcılarımızın kişisel verilerini
+                nasıl topladığını, kullandığını ve koruyduğunu açıklamaktadır. Platformumuzu kullanarak, bu politikanın
+                tüm şartlarını kabul etmiş olursunuz.
+            </p>
+        </div>
+
+        <!-- Toplanan Veriler -->
+        <div class="privacy-section">
+            <h2> Topladığımız Veriler</h2>
+            <h3>1. Hesap Bilgileri</h3>
+            <ul>
+                <li>Kullanıcı adı</li>
+                <li>Email adresi</li>
+                <li>Telefon numarası (opsiyonel)</li>
+                <li>Şifre (şifrelenmiş olarak saklanır)</li>
+            </ul>
+
+            <h3>2. İçerik Bilgileri</h3>
+            <ul>
+                <li>Oluşturulan yazılar</li>
+                <li>Yazılan yorumlar</li>
+                <li>Yazı kategorileri ve etiketleri</li>
+                <li>Yüklenen resimler</li>
+            </ul>
+
+            <h3>3. Aktivite Bilgileri</h3>
+            <ul>
+                <li>Yazı görüntüleme sayısı</li>
+                <li>Login/Logout zamanları</li>
+                <li>IP adresi</li>
+                <li>Tarayıcı bilgileri</li>
+            </ul>
+        </div>
+
+        <!-- Verilerin Kullanımı -->
+        <div class="privacy-section">
+            <h2> Verilerin Kullanımı</h2>
+            <p>Topladığımız veriler aşağıdaki amaçlarla kullanılır:</p>
+            <ul>
+                <li>Hesap oluşturma ve yönetimi</li>
+                <li>Platform hizmetlerinin sunulması</li>
+                <li>Kullanıcı deneyiminin iyileştirilmesi</li>
+                <li>Güvenlik ve suistimal tespiti</li>
+                <li>İletişim ve destek sağlama</li>
+                <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+            </ul>
+        </div>
+
+        <!-- Veri Güvenliği -->
+        <div class="privacy-section">
+            <h2> Veri Güvenliği</h2>
+            <p>
+                Verilerinizin güvenliği bizim en büyük önceliğidir. Aşağıdaki tedbirleri almaktayız:
+            </p>
+            <ul>
+                <li>SSL/TLS şifrelemesi tüm iletişim için</li>
+                <li>Bcrypt algoritması ile şifre hash'leme</li>
+                <li>Düzenli güvenlik denetimleri</li>
+                <li>Yetkilendirilmiş personelin veri erişimi</li>
+                <li>HTTPS bağlantısı zorunluluğu</li>
+            </ul>
+        </div>
+
+        <!-- Çerezler -->
+        <div class="privacy-section">
+            <h2> Çerezler</h2>
+            <p>
+                Platformumuz, oturumu yönetmek ve kullanıcı tercihlerini hatırlamak için çerezler kullanır.
+                Tarayıcı ayarlarınızdan çerezleri devre dışı bırakabilirsiniz, ancak bu bazı özellikleri
+                etkileyebilir.
+            </p>
+        </div>
+
+        <!-- Üçüncü Taraflar -->
+        <div class="privacy-section">
+            <h2> Üçüncü Taraflarla Veri Paylaşımı</h2>
+            <p>
+                Verileriniz aşağıdaki durumlar dışında üçüncü taraflarla paylaşılmaz:
+            </p>
+            <ul>
+                <li>Yasal yükümlülükler (mahkeme kararları vb.)</li>
+                <li>Suistimal ve güvenlik tehditleri</li>
+                <li>Kullanıcının açık onayı</li>
+            </ul>
+        </div>
+
+        <!-- Kullanıcı Hakları -->
+        <div class="privacy-section">
+            <h2>⚖ Kullanıcı Hakları</h2>
+            <p>Aşağıdaki haklara sahipsiniz:</p>
+            <ul>
+                <li>Verilerinize erişim hakkı</li>
+                <li>Verilerinizi düzeltme hakkı</li>
+                <li>Verilerinizi silme hakkı ("unutulma hakkı")</li>

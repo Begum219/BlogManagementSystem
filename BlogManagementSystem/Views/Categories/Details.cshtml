@@ -1,0 +1,54 @@
+﻿@using BlogManagementSystem.Models.Domain
+@model Category
+
+@{
+    ViewData["Title"] = "Kategori Detayı";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">@Model.Name</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Kategori Adı:</strong></label>
+                        <p>@Model.Name</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Açıklama:</strong></label>
+                        <p>@(string.IsNullOrEmpty(Model.Description) ? "Açıklama yok" : Model.Description)</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Oluşturulma Tarihi:</strong></label>
+                        <p>@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Yazı Sayısı:</strong></label>
+                        <p>@Model.Posts.Count</p>
+                    </div>
+
+                    <div class="mb-3">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Sil</a>
+                        }
+                        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

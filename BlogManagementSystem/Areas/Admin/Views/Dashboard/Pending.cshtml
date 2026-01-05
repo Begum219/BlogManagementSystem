@@ -1,0 +1,75 @@
+﻿@using BlogManagementSystem.Models.Domain
+@model IEnumerable<Comment>
+
+@{
+    ViewData["Title"] = "Onay Bekleyen Yorumlar";
+}
+
+<div class="container-fluid mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>⏳ Onay Bekleyen Yorumlar</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-area="Admin" asp-controller="Comments" asp-action="Index" class="btn btn-secondary">
+                📝 Tüm Yorumlar
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Yazı</th>
+                        <th>Yorum</th>
+                        <th>Yorum Yapan</th>
+                        <th>Tip</th>
+                        <th>Tarih</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var comment in Model)
+                    {
+                        <tr>
+                            <td>@comment.Post?.Title</td>
+                            <td>@(comment.Content.Length > 50 ? comment.Content.Substring(0, 50) + "..." : comment.Content)</td>
+                            <td>@comment.User?.UserName</td>
+                            <td>
+                                @if (comment.ParentCommentId.HasValue)
+                                {
+                                    <span class="badge bg-info">💬 Cevap</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">📝 Ana Yorum</span>
+                                }
+                            </td>
+                            <td>@comment.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <form asp-area="Admin" asp-controller="Comments" asp-action="Approve" asp-route-id="@comment.Id" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-success">✓ Onayla</button>
+                                </form>
+
+                                <form asp-area="Admin" asp-controller="Comments" asp-action="Reject" asp-route-id="@comment.Id" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Reddetmek istediğinizden emin misiniz?')">✗ Reddet</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            <strong>✓ Tüm yorumlar onaylanmıştır!</strong> Onay bekleyen yorum yok.
+        </div>
+    }
+</div>

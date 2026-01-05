@@ -1,0 +1,19 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@model IdentityUser
+
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Html Helper kullan -->
+            @Html.UserProfileCard(Model.UserName, Model.Email, Model.PhoneNumber)
+
+            <!-- Html Helper butonu -->
+            @Html.ProfileEditButton(Model.UserName)
+        </div>
+    </div>
+</div>

@@ -1,0 +1,140 @@
+﻿@using BlogManagementSystem.Models.Domain
+@{
+    ViewData["Title"] = "Kullanıcı Dashboard";
+}
+
+@model dynamic
+
+<div class="container-fluid mt-5">
+    <h1 class="mb-4">Kullanıcı Dashboard</h1>
+
+    <div class="row">
+        <!-- Toplam Yorumlar -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yorumlarım</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalComments
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onaylanan Yorumlar -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Onaylanan Yorumlar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.ApprovedComments
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bekleyen Yorumlar -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Bekleyen Yorumlar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.PendingComments
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Takip Edilen Yazılar -->
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Yorum Yaptığım Yazılar</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Toplam:</strong> <span class="badge bg-primary">@Model.FollowedPosts</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Yorumlarım -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Son 5 Yorumum</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentComments.Count > 0)
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Yazı</th>
+                                    <th>Yorum</th>
+                                    <th>Durum</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var comment in Model.RecentComments)
+                                {
+                                    <tr>
+                                        <td>@comment.Post?.Title</td>
+                                        <td>@(comment.Content.Length > 50 ? comment.Content.Substring(0, 50) + "..." : comment.Content)</td>
+                                        <td>
+                                            @if (comment.IsApproved)
+                                            {
+                                                <span class="badge bg-success">Onaylı</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">Beklemede</span>
+                                            }
+                                        </td>
+                                        <td>@comment.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>
+                                            <a href="/Posts/Details/@comment.PostId" class="btn btn-sm btn-info">Yazıyı Gör</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            Henüz yorum yapmamışsınız.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hızlı Erişim -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Hızlı Erişim</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/Posts" class="btn btn-primary me-2">Blog Yazılarını Gözat</a>
+                    <a href="/Categories" class="btn btn-outline-success me-2">Kategoriler</a>
+                    <a href="/Tags" class="btn btn-outline-info">Etiketler</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+@model dynamic
+
+<div class="container-fluid mt-5">
+    <h1 class="mb-4">Admin Dashboard</h1>
+
+    <div class="row">
+        <!-- Toplam Yazılar -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yazılar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalPosts
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toplam Kullanıcılar -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Kullanıcılar</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalUsers
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toplam Kategoriler -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Kategoriler</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalCategories
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toplam Etiketler -->
+        <div class="col-md-3 mb-4">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Etiketler</h5>
+                    <p class="card-text" style="font-size: 2rem; font-weight: bold;">
+                        @Model.TotalTags
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Yayınlanan Yazılar -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Yazı Durumu</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Yayınlanan:</strong> <span class="badge bg-success">@Model.PublishedPosts</span></p>
+                    <p><strong>Taslak:</strong> <span class="badge bg-warning">@Model.DraftPosts</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yorumlar -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Yorum Durumu</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Toplam Yorumlar:</strong> <span class="badge bg-primary">@Model.TotalComments</span></p>
+                    <p><strong>Onaylanan:</strong> <span class="badge bg-success">@Model.ApprovedComments</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Hızlı Erişim</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="btn btn-outline-primary me-2">Kategoriler Yönet</a>
+                    <a asp-area="Admin" asp-controller="Tags" asp-action="Index" class="btn btn-outline-success me-2">Etiketler Yönet</a>
+                    <a asp-area="Admin" asp-controller="Posts" asp-action="Index" class="btn btn-outline-warning me-2">Yazıları Yönet</a>
+                    <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-outline-info me-2">Kullanıcılar Yönet</a>
+                    <a asp-area="Admin" asp-controller="Comments" asp-action="Pending" class="btn btn-outline-danger me-2">Onay Bekleyen Yorumlar</a>
+                    <a asp-area="Admin" asp-controller="Comments" asp-action="Index" class="btn btn-outline-dark">Tüm Yorumlar</a>
+                    <a asp-area="Admin" asp-controller="Comments" asp-action="Index" class="btn btn-outline-dark">📝 Tüm Yorumları Yönet</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

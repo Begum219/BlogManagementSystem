@@ -1,0 +1,95 @@
+﻿@using BlogManagementSystem.Models.Domain
+@model Post
+
+@{
+    ViewData["Title"] = "Yazı Düzenle";
+    var categories = ViewData["CategoryId"] as SelectList;
+    var tags = ViewData["Tags"] as List<Tag>;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-white">
+                    <h4 class="mb-0">Yazı Düzenle</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" novalidate>
+                        <input type="hidden" asp-for="Id">
+                        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" placeholder="Yazı Başlığı">
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Summary" class="form-label"></label>
+                            <textarea asp-for="Summary" class="form-control" rows="2" placeholder="Kısa Özet"></textarea>
+                            <span asp-validation-for="Summary" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Content" class="form-label"></label>
+                            <textarea asp-for="Content" class="form-control" rows="8" placeholder="Yazı İçeriği"></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FeaturedImage" class="form-label"></label>
+                            <input asp-for="FeaturedImage" class="form-control" placeholder="Kapak Resmi URL'si">
+                            <span asp-validation-for="FeaturedImage" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryId" class="form-label"><strong>Kategori *</strong></label>
+                            <select asp-for="CategoryId" class="form-control" asp-items="@categories">
+                                <option value="0">-- Kategori Seçiniz --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Etiketler</label>
+                            <div class="border p-3 rounded">
+                                @if (tags != null && tags.Any())
+                                {
+                                    @foreach (var tag in tags)
+                                    {
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" name="selectedTags" value="@tag.Id" id="tag_@tag.Id"
+                                            @(ViewData["SelectedTags"] as List<int> != null && ((List<int>)ViewData["SelectedTags"]).Contains(tag.Id) ? "checked" : "")>
+                                            <label class="form-check-label" for="tag_@tag.Id">
+                                                @tag.Name
+                                            </label>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" asp-for="IsPublished" class="form-check-input" id="isPublished">
+                            <label asp-for="IsPublished" class="form-check-label" for="isPublished">
+                                Yayınla
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-success">Kaydet</button>
+                            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

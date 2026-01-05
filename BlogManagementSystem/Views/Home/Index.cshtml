@@ -1,0 +1,386 @@
+﻿@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .hero {
+        background: transparent;
+        color: #667eea;
+        padding: 100px 20px;
+        text-align: center;
+    }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #718096;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+
+    .btn-cta {
+        display: inline-block;
+        padding: 13px 45px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+        background: #667eea;
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #764ba2;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-secondary {
+        background: transparent;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+    .recent-posts {
+        padding: 100px 20px;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 60px;
+        text-align: center;
+        color: #2d3748;
+        letter-spacing: -0.5px;
+    }
+
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .post-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+    .post-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+    }
+
+    .post-content {
+        padding: 25px;
+    }
+
+    .post-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #2d3748;
+        letter-spacing: -0.3px;
+    }
+
+    .post-meta {
+        font-size: 0.85rem;
+        color: #a0aec0;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    .post-excerpt {
+        color: #718096;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+
+    .post-btn {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        letter-spacing: 0.3px;
+    }
+
+        .post-btn:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+    .categories-section {
+        padding: 100px 20px;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+    }
+
+    .category-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 35px 25px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 180px;
+        border: 2px solid transparent;
+    }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: white;
+        }
+
+    .category-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .category-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    .newsletter {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 70px 40px;
+        text-align: center;
+        margin: 80px 20px;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+    }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .newsletter p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+    .newsletter-form {
+        display: flex;
+        gap: 12px;
+        max-width: 500px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .newsletter-input {
+        flex: 1;
+        min-width: 200px;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .newsletter-btn {
+        padding: 14px 45px;
+        background: white;
+        color: #667eea;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        letter-spacing: 0.5px;
+    }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+    .cta-section {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .cta-btn {
+        display: inline-block;
+        padding: 15px 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+</style>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>🧠 MindSpace</h1>
+        <p>Düşüncelerinizi paylaşın, hikayelerinizi anlatın, dünyaya ulaşın!</p>
+        <div class="hero-buttons">
+            @if (User.IsInRole("Writer") || User.IsInRole("Admin"))
+            {
+                <a href="/Posts/Create" class="btn-cta btn-primary">✍️ Yazı Yaz</a>
+            }
+            else
+            {
+                <a href="/Account/Register" class="btn-cta btn-primary">Başla</a>
+            }
+            <a href="/Posts" class="btn-cta btn-secondary">📰 Blog'u Gez</a>
+        </div>
+    </div>
+</div>
+
+<!-- Son Yazılar -->
+<div class="recent-posts">
+    <h2 class="section-title">📰 Son Yazılar</h2>
+    <div class="posts-grid">
+        <div class="post-card">
+            <div class="post-image">📚</div>
+            <div class="post-content">
+                <h3 class="post-title">Blog'a Hoş Geldin</h3>
+                <div class="post-meta">22 Aralık 2025</div>
+                <p class="post-excerpt">Harika yazılarınızı dünyaya paylaşmaya başlayın...</p>
+                <a href="/Posts" class="post-btn">Oku →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-image">💡</div>
+            <div class="post-content">
+                <h3 class="post-title">İyi Fikirler</h3>
+                <div class="post-meta">20 Aralık 2025</div>
+                <p class="post-excerpt">Yaratıcılığınızı ortaya çıkarmak için ipuçları...</p>
+                <a href="/Posts" class="post-btn">Oku →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-image">🚀</div>
+            <div class="post-content">
+                <h3 class="post-title">Hızlı Büyüme</h3>
+                <div class="post-meta">18 Aralık 2025</div>
+                <p class="post-excerpt">Blogunuzu büyütmek için stratejiler...</p>
+                <a href="/Posts" class="post-btn">Oku →</a>
+            </div>
+        </div>
+    </div>
+    <div class="cta-section">
+        <a href="/Posts" class="cta-btn">Tüm Yazıları Gör</a>
+    </div>
+</div>
+
+<!-- Kategoriler -->
+<div class="categories-section">
+    <h2 class="section-title">📁 Kategoriler</h2>
+    <div class="categories-grid">
+        <a href="/Categories" class="category-card">
+            <div class="category-icon">🏥</div>
+            <div class="category-name">Sağlık</div>
+        </a>
+        <a href="/Categories" class="category-card">
+            <div class="category-icon">💻</div>
+            <div class="category-name">Teknoloji</div>
+        </a>
+        <a href="/Categories" class="category-card">
+            <div class="category-icon">⚽</div>
+            <div class="category-name">Spor</div>
+        </a>
+        <a href="/Categories" class="category-card">
+            <div class="category-icon">🍔</div>
+            <div class="category-name">Yemek</div>
+        </a>
+    </div>
+</div>
+
+<!-- Newsletter -->
+<div class="container">
+    <div class="newsletter">
+        <h2>📧 Bültenimize Abone Ol</h2>
+        <p>Son yazılardan haberdar olmak için email gir</p>
+        <form class="newsletter-form" action="/Account/Register" method="GET">
+            <input type="email" name="email" class="newsletter-input" placeholder="Email..." required>
+            <button type="submit" class="newsletter-btn">Abone Ol</button>
+        </form>
+    </div>
+</div>

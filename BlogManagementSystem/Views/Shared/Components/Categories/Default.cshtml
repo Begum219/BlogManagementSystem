@@ -1,0 +1,27 @@
+﻿@using BlogManagementSystem.Models.Domain
+@model IEnumerable<Category>
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">📁 Kategoriler</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var category in Model)
+                {
+                    <li class="list-group-item">
+                        <a asp-controller="Categories" asp-action="Index" class="text-decoration-none">
+                            @category.Name
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="p-3 text-muted">Kategori yok</p>
+        }
+    </div>
+</div>
